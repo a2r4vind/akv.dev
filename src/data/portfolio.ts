@@ -280,9 +280,9 @@ export const portfolioData: {
       link: ""
     },
     {
-      issuer: "IBM",
-      name: "Developing AI Applications with Python and Flask",
-      link: ""
+      issuer: "WorldQuant University",
+      name: "Computer Vision Lab",
+      link: "https://www.credly.com/badges/251ecf9b-604a-4246-84c9-c800abd0517a/public_url"
     },
     {
       issuer: "Microsoft",
