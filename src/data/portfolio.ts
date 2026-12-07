@@ -267,32 +267,32 @@ export const portfolioData: {
     {
       issuer: "Anthropic",
       name: "AI Fluency: Framework & Foundations",
-      link: "https://verify.skilljar.com/c/kwmkrz9vnqpn"
+      link: ""
     },
     {
       issuer: "Anthropic",
       name: "Claude 101",
-      link: "https://verify.skilljar.com/c/isvw4jzh6y9u"
+      link: ""
     },
     {
       issuer: "IBM",
       name: "Python for Data Science, AI and Development",
-      link: "https://www.coursera.org/account/accomplishments/verify/E1CW7GW90Q6F"
+      link: ""
     },
     {
       issuer: "IBM",
       name: "Developing AI Applications with Python and Flask",
-      link: "https://www.coursera.org/account/accomplishments/verify/RUIAC1GBYEF4"
+      link: ""
     },
     {
       issuer: "Microsoft",
       name: "Career Essentials in Generative AI",
-      link: "https://www.linkedin.com/learning/certificates/3e856ffcdca7ade49feef6754d738f4c6e907cdf563b78db840929a0724b4160"
+      link: ""
     },
     {
       issuer: "Microsoft",
       name: "Azure AI Essentials",
-      link: "https://www.linkedin.com/learning/certificates/908a274f54dce90e75f8980d8117e15b16e5d52178a9fcc6d6357a9841e0b3e1"
+      link: ""
     }
   ],
   blogPosts: [

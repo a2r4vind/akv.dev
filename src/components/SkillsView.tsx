@@ -106,32 +106,65 @@ export function SkillsView() {
             Certifications & Credentials
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {certifications.map((cert, i) => (
-              <a
-                key={i}
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-[var(--border)] rounded-md p-5 bg-[var(--s1)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <span className="font-mono text-[0.62rem] uppercase tracking-wider text-[var(--accent)] block mb-1">
-                    {cert.issuer}
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
-                    {cert.name}
-                  </h3>
+            {certifications.map((cert, i) => {
+              const cardContent = (
+                <>
+                  <div>
+                    <span className="font-mono text-[0.62rem] uppercase tracking-wider text-[var(--accent)] block mb-1">
+                      {cert.issuer}
+                    </span>
+                    <h3
+                      className={`font-display text-lg font-bold text-[var(--text)] ${
+                        cert.link ? 'group-hover:text-[var(--accent)] transition-colors' : ''
+                      }`}
+                    >
+                      {cert.name}
+                    </h3>
+                  </div>
+                  <div
+                    className={`mt-4 flex items-center gap-1.5 font-mono text-[0.65rem] text-[var(--dim)] ${
+                      cert.link ? 'group-hover:text-[var(--text)]' : 'tracking-wider'
+                    }`}
+                  >
+                    {cert.link ? (
+                      <>
+                        <span>Verify Credential</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          <polyline points="15 3 21 3 21 9" />
+                          <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                      </>
+                    ) : (
+                      <span>COMING SOON...</span>
+                    )}
+                  </div>
+                </>
+              );
+
+              if (cert.link) {
+                return (
+                  <a
+                    key={i}
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-[var(--border)] rounded-md p-5 bg-[var(--s1)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
+                  >
+                    {cardContent}
+                  </a>
+                );
+              }
+
+              return (
+                <div
+                  key={i}
+                  className="border border-[var(--border)] rounded-md p-5 bg-[var(--s1)] flex flex-col justify-between"
+                >
+                  {cardContent}
                 </div>
-                <div className="mt-4 flex items-center gap-1.5 font-mono text-[0.65rem] text-[var(--dim)] group-hover:text-[var(--text)]">
-                  <span>Verify Credential</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </div>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </Reveal>
